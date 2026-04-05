@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام محمد يحيى | طريق التخرج</title>
+    <style>
+        :root {
+            --neon-green: #00ff88;
+            --pomodoro-red: #ff4757;
+            --inspire-gold: #ffcc00;
+            --bg: #050505;
+            --panel: #111;
+            --border: #222;
+            --text-gray: #888;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 30px;
+        }
+
+        /* شريط التنقل العلوي */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--panel);
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active { background: var(--neon-green); color: black; }
+
+        /* الحاويات */
+        .content-section { display: none; width: 480px; text-align: center; animation: fadeIn 0.5s; }
+        .content-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-card {
+            background: var(--panel);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timer-display {
+            font-size: 5rem;
+            font-family: 'Courier New', monospace;
+            color: var(--neon-green);
+            margin: 20px 0;
+            background: #000;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        /* شاشة التحفيز */
+        .quote-container {
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .quote-text {
+            font-size: 1.4rem;
+            color: var(--inspire-gold);
+            font-style: italic;
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+        }
+
+        .controls { display: flex; gap: 10px; justify-content: center; }
+        
+        button.action-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-start { background: var(--neon-green); color: black; }
+        .btn-inspire { background: var(--inspire-gold); color: black; }
+
+        .stats-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            width: 480px;
+            padding: 15px 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-tag { font-size: 0.75rem; letter-spacing: 3px; color: var(--text-gray); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="user-tag">ENGINEER: <span>MOHAMED YEHYA</span></div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('tracker')">📈 الإنجاز</button>
+        <button class="tab-btn" onclick="showTab('pomodoro')">🍅 بومودورو</button>
+        <button class="tab-btn" onclick="showTab('inspire')">✨ كلمات القوة</button>
+    </div>
+
+    <div id="tracker" class="content-section active">
+        <div class="main-card">
+            <div style="color: var(--text-gray);">وقت التطوير الفعلي</div>
+            <div class="timer-display" id="countUpDisplay">00:00:00</div>
+            <div class="controls">
+                <button id="countUpBtn" class="action-btn btn-start" onclick="toggleCountUp()">بدء الجلسة</button>
+                <button class="action-btn" style="background:#333; color:white" onclick="resetCountUp()">إعادة ضبط</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pomodoro" class="content-section">
+        <div class="main-card">
+            <div style="color: var(--text-gray);">تركيز عميق (Deep Work)</div>
+            <div class="timer-display" id="pomodoroDisplay" style="color:var(--pomodoro-red)">25:00</div>
+            <div class="controls">
+                <button id="pomodoroBtn" class="action-btn" style="background:var(--pomodoro-red); color:white" onclick="togglePomodoro()">ابدأ المؤقت</button>
+                <button class="action-btn" style="background:#333; color:white" onclick="resetPomodoro()">تصفير</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="inspire" class="content-section">
+        <div class="main-card">
+            <div style="color: var(--text-gray);">رسائل إلى المهندس محمد يحيى</div>
+            <div class="quote-container">
+                <p id="quoteDisplay" class="quote-text">"خطوة واحدة كل يوم، تصنع المستحيل في نهاية العام."</p>
+            </div>
+            <div class="controls">
+                <button class="action-btn btn-inspire" onclick="generateQuote()">اقتباس جديد ⚡</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-panel">
+        <div style="text-align: right;">
+            <div style="font-size: 0.7rem; color: var(--text-gray);">التاريخ 📅</div>
+            <div id="todayDate" style="font-weight: bold; font-size: 0.9rem;"></div>
+        </div>
+        <div style="text-align: left;">
+            <div style="font-size: 0.7rem; color: var(--text-gray);">إجمالي الجلسة</div>
+            <div id="sessionTotal" style="color: var(--neon-green); font-weight: bold;">00:00:00</div>
+        </div>
+    </div>
+
+    <audio id="alarm" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+
+    <script>
+        // التبديل بين الشاشات
+        function showTab(tabId) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // منطق العداد التصاعدي
+        let countUpInterval, countUpSeconds = 0, countUpRunning = false;
+        function toggleCountUp() {
+            const btn = document.getElementById('countUpBtn');
+            if (!countUpRunning) {
+                countUpRunning = true; btn.innerText = "إيقاف مؤقت";
+                countUpInterval = setInterval(() => {
+                    countUpSeconds++;
+                    document.getElementById('countUpDisplay').innerText = formatTime(countUpSeconds);
+                    document.getElementById('sessionTotal').innerText = formatTime(countUpSeconds);
+                }, 1000);
+            } else {
+                countUpRunning = false; clearInterval(countUpInterval); btn.innerText = "استكمال";
+            }
+        }
+        function resetCountUp() {
+            clearInterval(countUpInterval); countUpRunning = false; countUpSeconds = 0;
+            document.getElementById('countUpDisplay').innerText = "00:00:00";
+            document.getElementById('countUpBtn').innerText = "بدء الجلسة";
+        }
+
+        // منطق البومودورو
+        let pomoInterval, pomoSeconds = 25 * 60, pomoRunning = false;
+        function togglePomodoro() {
+            const btn = document.getElementById('pomodoroBtn');
+            if (!pomoRunning) {
+                pomoRunning = true; btn.innerText = "إيقاف";
+                pomoInterval = setInterval(() => {
+                    if (pomoSeconds > 0) {
+                        pomoSeconds--;
+                        document.getElementById('pomodoroDisplay').innerText = formatPomo(pomoSeconds);
+                    } else {
+                        clearInterval(pomoInterval); document.getElementById('alarm').play();
+                        alert("عاش يا بشمهندس! وقت الاستراحة."); resetPomodoro();
+                    }
+                }, 1000);
+            } else {
+                pomoRunning = false; clearInterval(pomoInterval); btn.innerText = "استمرار";
+            }
+        }
+        function resetPomodoro() {
+            clearInterval(pomoInterval); pomoRunning = false; pomoSeconds = 25 * 60;
+            document.getElementById('pomodoroDisplay').innerText = "25:00";
+            document.getElementById('pomodoroBtn').innerText = "ابدأ المؤقت";
+        }
+
+        // نظام التحفيز
+        const quotes = [
+            "يا محمد، مشروع التخرج هو أول سطر في كتاب نجاحك المهني، اكتبه بإتقان.",
+            "المهندس الناجح ليس من لا يواجه Bug، بل من يملك الصبر لحلها.",
+            "تذكر دائماً لماذا بدأت.. أنت على بعد خطوات من لقب 'مهندس'.",
+            "سهر الليالي في الكود سيتوج قريباً بفرحة التخرج.",
+            "أنت لا تدرس فقط، أنت تبني مستقبلك البرمجي الآن.",
+            "كل سطر كود تكتبه اليوم هو استثمار في خبير الغد.",
+            "هانت يا بطل، شهادة التخرج تنتظر من يستحقها، وأنت لها."
+        ];
+        function generateQuote() {
+            const display = document.getElementById('quoteDisplay');
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerText = randomQuote;
+                display.style.opacity = 1;
+            }, 300);
+        }
+
+        function formatTime(s) {
+            const h = Math.floor(s/3600); const m = Math.floor((s%3600)/60); const sec = s%60;
+            return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+        }
+        function formatPomo(s) {
+            const m = Math.floor(s/60); const sec = s%60;
+            return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+        }
+        document.getElementById('todayDate').innerText = new Date().toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'});
+    </script>
+</body>
+</html>
